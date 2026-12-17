@@ -6,6 +6,19 @@ DATA = load_records(Path(__file__).parents[1] / "data" / "vintages.csv")
 
 
 class MacroClockTest(unittest.TestCase):
+    def test_releases(self):
+        self.assertEqual([r["release_id"] for r in DATA[:3]],
+                         ["USDL-26-1549", "USDL-26-1632", "USDL-26-1747"])
+        self.assertEqual(asof(DATA, "retail_mom", "2026-12-16T13:30:00Z")["status"], "ABSTAIN")
+
+    def test_custom_csv_guards(self):
+        at = "2026-12-04T13:30:00Z"
+        row = dict(DATA[2], first_observed_at="2026-12-04T13:30:01Z")
+        self.assertEqual(asof([row], "payroll_jobs", at, True)["status"], "ABSTAIN")
+        self.assertEqual(asof([row], "payroll_jobs", row["first_observed_at"], True)["status"], "PASS")
+        for value in ("", "NaN", "suppressed"):
+            self.assertEqual(asof([dict(row, value=value)], "payroll_jobs", at)["status"], "ABSTAIN")
+
     def test_publication_boundaries(self):
         self.assertEqual(asof(DATA, "payroll_jobs", "2026-11-06T13:29:59Z")["value"], "29000")
         self.assertEqual(asof(DATA, "payroll_jobs", "2026-11-06T13:30:00Z")["value"], "60000")

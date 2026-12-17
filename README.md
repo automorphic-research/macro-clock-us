@@ -1,11 +1,29 @@
 # Macro Clock US
 
+**+29,000 → +60,000 → +3,000.** Three releases, one September payroll figure. Move the cutoff by one second to see a different answer.
+
+[Try the payroll example](https://automorphic-research.github.io/daily-essence/002.html) · [Compare retail reports](https://automorphic-research.github.io/daily-essence/004.html) · [Report a discrepancy](https://github.com/automorphic-research/macro-clock-us/issues/new?title=Vintage%20check)
+
+Python 3.10+ · Standard library · No API key
+
+```sh
+git clone https://github.com/automorphic-research/macro-clock-us.git
+cd macro-clock-us
+python -m macro_clock asof 2026-12-04T13:29:59Z --series payroll_jobs
+python -m macro_clock asof 2026-12-04T13:30:00Z --series payroll_jobs
+python -m macro_clock asof 2026-12-16T13:30:00Z --series retail_mom --period 2026-10
+```
+
+Expected values in order are 60000 jobs, 3000 jobs and 0.3 percent month over month. Append `--csv your-file.csv` using [the sample schema](data/vintages.csv). Use one unit per series, timestamps with UTC offsets and one reference period per query. Missing receipts in strict mode cause abstention. The CLI prints JSON. Check its status field before using a value.
+
+If a release looks wrong, include the official URL, release ID, cutoff, expected and observed values in an issue. Omit private data. Both Census links point to a rolling PDF, so compare release IDs before citing it.
+
 An offline, fail-closed replay tool for US macroeconomic data. It separates the period a number measures from the time a vintage was published. The MVP includes three BLS payroll vintages and Census advance retail sales releases.
 
 ```powershell
 python -m macro_clock asof 2026-12-04T13:30:00Z --series payroll_jobs
 python -m macro_clock asof 2026-12-04T13:30:00Z --series payroll_jobs --require-receipt
-python -m macro_clock asof 2026-12-16T13:30:00Z --series retail_mom --period 2026-09
+python -m macro_clock asof 2026-12-16T13:30:00Z --series retail_mom --period 2026-10
 ```
 
 The first command returns the 3,000 revision published at that cutoff. The strict command returns `ABSTAIN` because this fixture does not claim a local first-received timestamp. This distinction is deliberate. Publication time is not evidence of your system's receipt time.

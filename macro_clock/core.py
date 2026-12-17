@@ -1,5 +1,6 @@
 """Fail-closed publication-time replay for macro data."""
 import csv
+from math import isfinite
 from datetime import datetime
 from pathlib import Path
 
@@ -38,9 +39,19 @@ def asof(records: list[dict[str, str]], series: str, cutoff: str,
         eligible.append(row)
     if not eligible:
         return {"status": "ABSTAIN", "reason": "no eligible vintage"}
+    if len({row.get("reference_period") for row in eligible}) > 1:
+        return {"status": "ABSTAIN", "reason": "select one reference period with --period"}
     latest_time = max(instant(row["published_at"]) for row in eligible)
     latest = [row for row in eligible if instant(row["published_at"]) == latest_time]
+    for row in latest:
+        if not all((row.get(k) or "").strip() for k in ("reference_period", "value", "release_id", "source_url")):
+            return {"status": "ABSTAIN", "reason": "incomplete observation"}
+        try:
+            if not isfinite(float(row["value"])):
+                raise ValueError
+        except ValueError:
+            return {"status": "ABSTAIN", "reason": "invalid value"}
     values = {row["value"] for row in latest}
     if len(values) != 1:
         return {"status": "CONFLICT", "reason": "two values at one publication time"}
-    return {"status": "PASS", **latest[0]}
+    return {**latest[0], "status": "PASS"}
