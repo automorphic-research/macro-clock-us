@@ -12,11 +12,12 @@ def main() -> None:
     query = sub.add_parser("asof", help="select a historical vintage")
     query.add_argument("cutoff")
     query.add_argument("--series", required=True)
+    query.add_argument("--period", help="reference period, such as 2026-09")
     query.add_argument("--require-receipt", action="store_true")
     args = parser.parse_args()
     if args.command == "asof":
         result = asof(load_records(ROOT / "data" / "vintages.csv"), args.series,
-                      args.cutoff, args.require_receipt)
+                      args.cutoff, args.require_receipt, args.period)
         print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

@@ -5,6 +5,7 @@ An offline, fail-closed replay tool for US macroeconomic data. It separates the 
 ```powershell
 python -m macro_clock asof 2026-12-04T13:30:00Z --series payroll_jobs
 python -m macro_clock asof 2026-12-04T13:30:00Z --series payroll_jobs --require-receipt
+python -m macro_clock asof 2026-12-16T13:30:00Z --series retail_mom --period 2026-09
 ```
 
 The first command returns the 3,000 revision published at that cutoff. The strict command returns `ABSTAIN` because this fixture does not claim a local first-received timestamp. This distinction is deliberate. Publication time is not evidence of your system's receipt time.

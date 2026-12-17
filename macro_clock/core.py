@@ -19,12 +19,12 @@ def load_records(path: str | Path) -> list[dict[str, str]]:
 
 
 def asof(records: list[dict[str, str]], series: str, cutoff: str,
-         require_receipt: bool = False) -> dict[str, str]:
+         require_receipt: bool = False, reference_period: str | None = None) -> dict[str, str]:
     """Return the latest eligible vintage or an explicit ABSTAIN/CONFLICT."""
     limit = instant(cutoff)
     eligible = []
     for row in records:
-        if row.get("series") != series:
+        if row.get("series") != series or (reference_period and row.get("reference_period") != reference_period):
             continue
         published = instant(row["published_at"])
         if published > limit:
