@@ -1,0 +1,7 @@
+series,reference_period,published_at,first_observed_at,value,release_id,source_url,notes
+payroll_jobs,2026-09,2026-10-02T12:30:00Z,,29000,USDL-26-1549,https://www.bls.gov/news.release/archives/empsit_10022026.htm,initial estimate
+payroll_jobs,2026-09,2026-11-06T13:30:00Z,,60000,USDL-26-1632,https://www.bls.gov/news.release/archives/empsit_11062026.htm,revised estimate
+payroll_jobs,2026-09,2026-12-04T13:30:00Z,,3000,USDL-26-1747,https://www.bls.gov/news.release/archives/empsit_12042026.htm,revised estimate
+retail_mom,2026-10,2026-11-17T13:30:00Z,,0.2,CB26-181,https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117,October initial release
+retail_mom,2026-10,2026-12-16T13:30:00Z,,0.3,CB26-203,https://www.census.gov/retail/marts/www/marts_current.pdf,October revised release; rolling official URL
+retail_mom,2026-11,2026-12-16T13:30:00Z,,0.0,CB26-203,https://www.census.gov/retail/marts/www/marts_current.pdf,November initial release; virtually unchanged
