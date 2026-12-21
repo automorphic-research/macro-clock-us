@@ -2,7 +2,7 @@
 
 **+29,000 → +60,000 → +3,000.** Three releases, one September payroll figure. Move the cutoff by one second to see a different answer.
 
-[Try the payroll example](https://automorphic-research.github.io/daily-essence/002.html) · [Compare retail reports](https://automorphic-research.github.io/daily-essence/004.html) · [Report a discrepancy](https://github.com/automorphic-research/macro-clock-us/issues/new?title=Vintage%20check)
+[Try the payroll example](https://automorphic-research.github.io/daily-essence/002.html) · [Compare retail reports](https://automorphic-research.github.io/daily-essence/004.html) · [Report a discrepancy](https://github.com/automorphic-research/macro-clock-us/issues/new?template=vintage-check.yml&title=Vintage%20check)
 
 Python 3.10+ · Standard library · No API key
 

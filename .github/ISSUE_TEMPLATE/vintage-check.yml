@@ -1,0 +1,59 @@
+name: "Vintage check / 版本核对"
+description: "报告一条可复核的版本差异或复现问题。请只用公开来源，不要粘贴私有或专有数据。"
+title: "Vintage check"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include the official URL, release ID, cutoff, expected and observed values. Omit private data. Public sources only.
+        Preview pages: https://automorphic-research.github.io/daily-essence/002.html · https://automorphic-research.github.io/daily-essence/004.html
+  - type: input
+    id: official_url
+    attributes:
+      label: Official release URL
+      placeholder: "https://www.bls.gov/... or https://www.census.gov/..."
+    validations:
+      required: true
+  - type: input
+    id: release_id
+    attributes:
+      label: Release identifier
+      placeholder: "e.g., USDL-26-1632 or CB26-203"
+    validations:
+      required: true
+  - type: input
+    id: cutoff_utc
+    attributes:
+      label: Cutoff (UTC, with offset)
+      placeholder: "2026-12-04T13:30:00Z"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected value and status
+      placeholder: "e.g., 3000 / PASS"
+    validations:
+      required: true
+  - type: input
+    id: observed
+    attributes:
+      label: Observed value and status
+      placeholder: "e.g., 60000 / PASS"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Command or CSV context (optional)
+      description: "Do not paste proprietary, confidential, or personal data."
+      placeholder: "python -m macro_clock asof ... --series payroll_jobs"
+    validations:
+      required: false
+  - type: checkboxes
+    id: public_ack
+    attributes:
+      label: Public confirmation
+      options:
+        - label: "I confirm this issue is public and contains no private, proprietary, or personal data."
+          required: true
