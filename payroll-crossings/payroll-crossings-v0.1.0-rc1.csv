@@ -1,0 +1,6 @@
+month,revision,prior_utc,release_utc,prior_jobs,new_jobs,delta_jobs,threshold_jobs,transition,prior_source,source
+2026-08,1,2026-09-04T12:30:00Z,2026-10-02T12:30:00Z,162000,133000,-29000,150000,exit,https://www.bls.gov/news.release/archives/empsit_09042026.htm,https://www.bls.gov/news.release/archives/empsit_10022026.htm
+2026-08,2,2026-10-02T12:30:00Z,2026-11-06T13:30:00Z,133000,186000,53000,150000,enter,https://www.bls.gov/news.release/archives/empsit_10022026.htm,https://www.bls.gov/news.release/archives/empsit_11062026.htm
+2026-09,1,2026-10-02T12:30:00Z,2026-11-06T13:30:00Z,29000,60000,31000,150000,stay_out,https://www.bls.gov/news.release/archives/empsit_10022026.htm,https://www.bls.gov/news.release/archives/empsit_11062026.htm
+2026-09,2,2026-11-06T13:30:00Z,2026-12-04T13:30:00Z,60000,3000,-57000,150000,stay_out,https://www.bls.gov/news.release/archives/empsit_11062026.htm,https://www.bls.gov/news.release/archives/empsit_12042026.htm
+2026-10,1,2026-11-06T13:30:00Z,2026-12-04T13:30:00Z,165000,144000,-21000,150000,exit,https://www.bls.gov/news.release/archives/empsit_11062026.htm,https://www.bls.gov/news.release/archives/empsit_12042026.htm
