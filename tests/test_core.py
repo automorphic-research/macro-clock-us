@@ -36,3 +36,20 @@ class MacroClockTest(unittest.TestCase):
     def test_timezone_required(self):
         with self.assertRaises(ValueError):
             asof(DATA, "payroll_jobs", "2026-12-04T13:30:00")
+
+    def test_exact_duplicates(self):
+        row = DATA[2]
+        for changes, expected in [
+            (dict(value="3000.0"), "PASS"),
+            (dict(value="3000.0000000000000000001"), "CONFLICT"),
+            (dict(value="3e3", unit="thousands"), "CONFLICT"),
+            (dict(release_id="another"), "CONFLICT"),
+            (dict(version="2"), "CONFLICT"),
+            (dict(source_url="other"), "CONFLICT"),
+            (dict(value="NaN"), "ABSTAIN"),
+        ]:
+            with self.subTest(changes=changes):
+                out = asof([row, dict(row, **changes)], row["series"], row["published_at"])
+                self.assertEqual(out["status"], expected)
+                if expected == "PASS":
+                    self.assertEqual(out["value"], "3000")
