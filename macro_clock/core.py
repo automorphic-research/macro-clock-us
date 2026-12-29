@@ -1,6 +1,6 @@
 """Fail-closed publication-time replay for macro data."""
 import csv
-from math import isfinite
+from decimal import Decimal, InvalidOperation
 from datetime import datetime
 from pathlib import Path
 
@@ -43,15 +43,28 @@ def asof(records: list[dict[str, str]], series: str, cutoff: str,
         return {"status": "ABSTAIN", "reason": "select one reference period with --period"}
     latest_time = max(instant(row["published_at"]) for row in eligible)
     latest = [row for row in eligible if instant(row["published_at"]) == latest_time]
+    values = set()
     for row in latest:
         if not all((row.get(k) or "").strip() for k in ("reference_period", "value", "release_id", "source_url")):
             return {"status": "ABSTAIN", "reason": "incomplete observation"}
         try:
-            if not isfinite(float(row["value"])):
+            value = Decimal(row["value"])
+            if not value.is_finite():
                 raise ValueError
-        except ValueError:
+        except (InvalidOperation, ValueError):
             return {"status": "ABSTAIN", "reason": "invalid value"}
-    values = {row["value"] for row in latest}
+        values.add(value)
     if len(values) != 1:
         return {"status": "CONFLICT", "reason": "two values at one publication time"}
+    # The pilot CSV encodes units in its two series names.
+    keys = {frozenset((k, v) for k, v in row.items()
+                      if k not in {"value", "published_at", "notes"}) for row in latest}
+    if len(keys) != 1:
+        return {"status": "CONFLICT", "reason": "different observation metadata"}
+    if len(latest) > 1:
+        units = [(latest[0].get(k) or "").strip() for k in ("unit", "units") if k in latest[0]]
+        if (not units and series not in {"payroll_jobs", "retail_mom"}) or (
+            units and (len(set(units)) != 1 or units[0].lower() in {"", "unknown", "n/a"})
+        ):
+            return {"status": "ABSTAIN", "reason": "unknown unit"}
     return {**latest[0], "status": "PASS"}

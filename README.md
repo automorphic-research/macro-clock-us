@@ -6,6 +6,16 @@
 
 [美国非农就业修订跨阈值表](payroll-crossings/payroll-crossings-v0.1.0-rc1.md) · [UTF-8 CSV](payroll-crossings/payroll-crossings-v0.1.0-rc1.csv) · v0.1.0-rc1 · CC BY 4.0 (original compilation only)
 
+### Try the payroll crossings table
+
+[Open the published table](https://automorphic-research.github.io/payroll-crossings/) or use the CSV above. For August 2026, the first revision moves from 162,000 to 133,000 jobs (exit), then to 186,000 (enter). The rule is strictly above 150,000 jobs. The five pairs are illustrative. The table has a different schema from the CLI sample. For corrections, include month, revision, both BLS links and the observed transition in the discrepancy form.
+
+### Replay the separate CLI sample
+
+Publication time determines the default cutoff. It cannot establish receipt. Append `--require-receipt` to the payroll query below to require observation evidence. The sample lacks that evidence, so expect ABSTAIN.
+
+At the same publication instant, equivalent decimal values such as 3000 and 3000.0 with matching observation metadata retain the first representation. Different values, units, versions or sources conflict. Nonfinite values cannot establish a match.
+
 Python 3.10+ · Standard library · No API key
 
 ```sh
