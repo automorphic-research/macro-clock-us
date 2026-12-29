@@ -4,6 +4,8 @@
 
 [Try the payroll example](https://automorphic-research.github.io/daily-essence/002.html) · [Compare retail reports](https://automorphic-research.github.io/daily-essence/004.html) · [Report a discrepancy](https://github.com/automorphic-research/macro-clock-us/issues/new?template=vintage-check.yml&title=Vintage%20check)
 
+[美国非农就业修订跨阈值表](payroll-crossings/payroll-crossings-v0.1.0-rc1.md) · [UTF-8 CSV](payroll-crossings/payroll-crossings-v0.1.0-rc1.csv) · v0.1.0-rc1 · CC BY 4.0 (original compilation only)
+
 Python 3.10+ · Standard library · No API key
 
 ```sh
